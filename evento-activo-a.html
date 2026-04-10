@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{width:100%;height:100%;overflow:hidden;}
+body{font-family:'Montserrat',sans-serif;background:transparent;}
+
+.card{
+  background:#111;
+  border-radius:16px;
+  overflow:hidden;
+  width:100%;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+}
+
+/* HEADER */
+.hd{
+  background:#1a1a1a;
+  padding:3% 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid rgba(255,255,255,0.07);
+  flex-shrink:0;
+}
+.logo{font-size:clamp(11px,3.5vw,15px);font-weight:800;letter-spacing:-0.3px;}
+.logo .w{color:#fff;}
+.logo .dot{color:#E8B61C;}
+.live{display:flex;align-items:center;gap:5px;font-size:clamp(8px,2.5vw,10px);font-weight:700;color:rgba(255,255,255,0.5);}
+.live-dot{width:6px;height:6px;background:#7FC5BA;border-radius:50%;animation:blink 2s infinite;flex-shrink:0;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0.3;}}
+
+/* BODY */
+.bd{padding:4% 5%;display:flex;flex-direction:column;gap:3%;flex:1;overflow:hidden;}
+
+.section-label{font-size:clamp(7px,2vw,9px);font-weight:700;color:rgba(255,255,255,0.35);text-transform:uppercase;letter-spacing:1px;margin-bottom:2%;}
+
+/* EVENT BOX */
+.ev{background:#1e1e1e;border-radius:10px;padding:4% 5%;border:1px solid rgba(255,255,255,0.07);flex-shrink:0;}
+.ev-name{font-size:clamp(12px,4vw,17px);font-weight:900;color:#fff;line-height:1.2;margin-bottom:3%;}
+.ev-date{font-size:clamp(8px,2.5vw,11px);font-weight:600;color:#7FC5BA;display:flex;align-items:center;gap:4%;}
+.ev-date svg{width:clamp(9px,2.5vw,12px);height:clamp(9px,2.5vw,12px);flex-shrink:0;}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:3%;flex-shrink:0;}
+.st{background:#1e1e1e;border-radius:10px;padding:4% 5%;border:1px solid rgba(255,255,255,0.07);}
+.st-n{font-size:clamp(14px,5vw,22px);font-weight:900;color:#fff;line-height:1;}
+.st-n.teal{color:#7FC5BA;}
+.st-n.gold{color:#E8B61C;}
+.st-l{font-size:clamp(7px,2vw,9px);font-weight:600;color:rgba(255,255,255,0.3);margin-top:4%;line-height:1.3;}
+
+/* FEED */
+.feed{display:flex;flex-direction:column;gap:2%;flex:1;overflow:hidden;min-height:0;}
+.msg{display:flex;align-items:flex-start;gap:3%;background:#1e1e1e;border-radius:10px;padding:3% 4%;border:1px solid rgba(255,255,255,0.07);animation:slideIn .4s ease forwards;opacity:0;flex-shrink:0;}
+@keyframes slideIn{from{opacity:0;transform:translateX(6px);}to{opacity:1;transform:translateX(0);}}
+.av{width:clamp(20px,7vw,28px);height:clamp(20px,7vw,28px);border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;}
+.av svg{width:55%;height:55%;}
+.msg-text{font-size:clamp(8px,2.8vw,11px);color:rgba(255,255,255,0.55);line-height:1.5;}
+.msg-text strong{color:#fff;font-weight:700;}
+
+/* WALL */
+.wall{background:#1e1e1e;border-radius:10px;border:1px solid rgba(255,255,255,0.07);padding:3% 4%;display:flex;align-items:center;gap:3%;position:relative;flex-shrink:0;}
+.wall-photos{display:flex;gap:3%;flex:1;}
+.photo{flex:1;aspect-ratio:1/1.1;border-radius:8px;overflow:hidden;position:relative;}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease;}
+.photo img.active{opacity:1;}
+.wall-tag{font-size:clamp(7px,2vw,9px);font-weight:800;color:rgba(255,255,255,0.4);letter-spacing:1px;text-transform:uppercase;text-align:right;flex-shrink:0;line-height:1.4;}
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="hd">
+    <div class="logo"><span class="w">selfipix</span><span class="dot">.</span></div>
+    <div class="live"><div class="live-dot"></div>En vivo</div>
+  </div>
+
+  <div class="bd">
+    <div>
+      <div class="section-label">Evento activo</div>
+      <div class="ev">
+        <div class="ev-name">Boda de Angélica & Roberto 💍</div>
+        <div class="ev-date">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Sábado 14 de junio, 2025
+        </div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="st"><div class="st-n teal" id="st1">0</div><div class="st-l">Fotos subidas</div></div>
+      <div class="st"><div class="st-n gold" id="st2">0</div><div class="st-l">Mensajes</div></div>
+      <div class="st"><div class="st-n" id="st3">0</div><div class="st-l">Invitados confirmados</div></div>
+    </div>
+
+    <div class="feed" id="feed"></div>
+
+    <div class="wall">
+      <div class="wall-photos">
+        <div class="photo" id="wp0"></div>
+        <div class="photo" id="wp1"></div>
+        <div class="photo" id="wp2"></div>
+      </div>
+      <div class="wall-tag">Live<br>Photo<br>Wall</div>
+    </div>
+  </div>
+</div>
+
+<script>
+var imgs=[
+  'https://static.wixstatic.com/media/1357bb_d1c56ee14ad84c30ab9508b5825dca51~mv2.png',
+  'https://static.wixstatic.com/media/1357bb_ebce84af76e44af6b13db166e5ee8bf2~mv2.png',
+  'https://static.wixstatic.com/media/1357bb_a74ae173cbb34193a47734d4fd1c8c66~mv2.jpg',
+  'https://static.wixstatic.com/media/1357bb_8f413e333275498db37099f2cddb38f7~mv2.png',
+  'https://static.wixstatic.com/media/1357bb_ae41b50a12864d899c84a670fa8be5ce~mv2.png',
+  'https://static.wixstatic.com/media/1357bb_e1d6f2139e984dae8b54ffb0b78f4958~mv2.png',
+  'https://static.wixstatic.com/media/1357bb_add97d734a3c4131b20804e30360b980~mv2.png'
+];
+
+[0,1,2].forEach(function(s){
+  var c=document.getElementById('wp'+s);
+  imgs.forEach(function(src,i){
+    var img=document.createElement('img');
+    img.src=src;
+    if(i===s) img.classList.add('active');
+    c.appendChild(img);
+  });
+});
+
+var wi=[0,1,2];
+setInterval(function(){
+  [0,1,2].forEach(function(s){
+    var c=document.getElementById('wp'+s);
+    var all=c.querySelectorAll('img');
+    all[wi[s]].classList.remove('active');
+    wi[s]=(wi[s]+1)%imgs.length;
+    all[wi[s]].classList.add('active');
+  });
+},1800);
+
+var msgs=[
+  {color:'#E8173A', name:'Patricia', text:'¡Qué pareja tan hermosa! 💍'},
+  {color:'#7FC5BA', name:'Miguel',   text:'Los mejores deseos para siempre 🥂'},
+  {color:'#E8B61C', name:'Carmen',   text:'¡Felicidades Angi y Rober! 🌸'},
+  {color:'#9B59B6', name:'Jorge',    text:'Una noche que jamás olvidaremos ✨'},
+  {color:'#27AE60', name:'Fernanda', text:'¡Vivan los novios! 🎊'},
+  {color:'#4B7BE5', name:'Luis',     text:'Eternamente juntos, ¡salud! 🥂'},
+];
+var feed=document.getElementById('feed');
+var mi=0;
+
+function addMsg(){
+  if(feed.children.length>=3) feed.removeChild(feed.firstChild);
+  var m=msgs[mi%msgs.length];
+  var d=document.createElement('div');
+  d.className='msg';
+  d.innerHTML='<div class="av" style="background:'+m.color+'"><svg viewBox="0 0 24 24" fill="white"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg></div><div class="msg-text"><strong>'+m.name+'</strong> '+m.text+'</div>';
+  feed.appendChild(d);
+  mi++;
+}
+
+function animStat(id,target,dur){
+  var el=document.getElementById(id),s=target/(dur/16),c=0;
+  var t=setInterval(function(){c=Math.min(c+s,target);el.textContent=Math.round(c);if(c>=target)clearInterval(t);},16);
+}
+animStat('st1',312,1400);
+animStat('st2',241,1200);
+animStat('st3',198,1000);
+
+addMsg();
+setInterval(addMsg,2200);
+</script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{font-family:'Montserrat',sans-serif;background:#f0f0ee;overflow-x:hidden;}
+.wrap{padding:10px;}.layout{max-width:880px;margin:0 auto;}
+.card{border-radius:12px;border:1px solid #ddd;box-shadow:0 2px 16px rgba(0,0,0,0.07);overflow:hidden;display:flex;flex-direction:column;background:#fff;}
+.toolbar{display:flex;align-items:center;justify-content:space-between;padding:7px 12px;background:#fff;border-bottom:1px solid #eee;flex-shrink:0;}
+.tbtn{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:600;color:#555;background:#fff;border:1px solid #ddd;border-radius:7px;padding:5px 10px;cursor:pointer;white-space:nowrap;}.tbtn svg{width:10px;height:10px;}
+.body{display:flex;flex:1;min-height:0;}
+.sb{width:150px;flex-shrink:0;background:#111;display:flex;flex-direction:column;overflow-y:auto;}
+.sb-logo{padding:10px 10px 6px;}.sb-logo-text{font-size:13px;font-weight:800;letter-spacing:-0.5px;}.sb-logo-text .w{color:#fff;}.sb-logo-text .d{color:#7FC5BA;}.sb-logo-text .dot{color:#E8B61C;}
+.sb-sub{padding:0 10px 6px;font-size:8px;color:rgba(255,255,255,0.4);line-height:1.4;border-bottom:1px solid rgba(255,255,255,0.07);}
+.sb-sec{padding:7px 10px 4px;display:flex;align-items:center;justify-content:space-between;}.sb-sec-lbl{font-size:9px;font-weight:700;color:#fff;}.sb-cnt{background:#7FC5BA;color:#111;font-size:8px;font-weight:800;padding:2px 6px;border-radius:10px;}
+.sb-list{padding:0 6px 8px;display:flex;flex-direction:column;gap:3px;}
+.sg{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.07);border-radius:6px;padding:5px 7px;transition:all .4s;}.sg.seated{opacity:.4;background:rgba(127,197,186,0.08);border-color:rgba(127,197,186,0.2);}
+.sg-av{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}.sg-av svg{width:9px;height:9px;}
+.sg-nm{font-size:8px;font-weight:600;color:#fff;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.sg-ms{font-size:7.5px;font-weight:700;color:#7FC5BA;opacity:0;transition:opacity .4s;flex-shrink:0;}.sg.seated .sg-ms{opacity:1;}
+.canvas-wrap{flex:1;min-width:0;position:relative;background:#f3f3f1;overflow:hidden;background-image:radial-gradient(circle,#ccc 1px,transparent 1px);background-size:18px 18px;}
+#svgCanvas{display:block;width:100%;height:100%;}
+.zbar{position:absolute;bottom:8px;right:8px;display:flex;align-items:center;gap:3px;background:#111;border-radius:7px;padding:4px 6px;z-index:10;}
+.zbtn{width:20px;height:20px;background:rgba(255,255,255,0.1);border:none;border-radius:4px;color:#fff;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1;}.zpct{font-size:9px;font-weight:700;color:#fff;padding:0 3px;}
+@media(max-width:640px){.body{flex-direction:column;}.sb{width:100%;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;min-height:auto;}.sb-logo,.sb-sub,.sb-sec{display:none;}.sb-list{flex-direction:row;padding:6px;gap:4px;overflow-x:auto;flex-wrap:nowrap;}.sg{min-width:100px;flex-shrink:0;}.canvas-wrap{height:260px;}.wrap{padding:6px;}}
+@media(min-width:641px) and (max-width:900px){.sb{width:130px;}.canvas-wrap{min-height:280px;}}
+@media(min-width:901px){.canvas-wrap{min-height:320px;}}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="layout">
+<div class="card">
+  <div class="toolbar"><div class="tbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>Volver atrás</div><div class="tbtn">+ Añadir mesa</div></div>
+  <div class="body">
+    <div class="sb">
+      <div class="sb-logo"><div class="sb-logo-text"><span class="w">invite</span><span class="d">d</span><span class="w">ate</span><span class="dot">.</span></div></div>
+      <p class="sb-sub">Arrastrá invitados confirmados a las mesas</p>
+      <div class="sb-sec"><span class="sb-sec-lbl">Invitados confirmados</span><span class="sb-cnt" id="scnt">0</span></div>
+      <div class="sb-list" id="glist"></div>
+    </div>
+    <div class="canvas-wrap">
+      <svg id="svgCanvas" viewBox="0 0 580 310" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+        <defs><pattern id="dot" x="0" y="0" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.8" fill="#ccc"/></pattern></defs>
+        <rect width="580" height="310" fill="url(#dot)"/>
+        <g id="mesasGroup"></g>
+      </svg>
+      <div class="zbar"><div class="zbtn" id="zm">−</div><span class="zpct" id="zpct">100%</span><div class="zbtn" id="zp">+</div></div>
+    </div>
+  </div>
+</div>
+</div></div>
+<script>
+var guests=[{name:'Karen Gamboa',color:'#E8173A'},{name:'Leonardo Sanchez',color:'#F39C12'},{name:'Marcos Arguello',color:'#27AE60'},{name:'Yasmin Gomez',color:'#7FC5BA'},{name:'Zulma Fornos',color:'#9B59B6'},{name:'Carlos Perez',color:'#4B7BE5'},{name:'Ana Martinez',color:'#E67E22'},{name:'Luis Torres',color:'#16A085'}];
+var mDef=[{id:0,name:'Mesa 1',cap:8,cx:110,cy:65},{id:1,name:'Mesa 2',cap:8,cx:250,cy:65},{id:2,name:'Mesa 3',cap:8,cx:390,cy:65},{id:3,name:'Mesa 4',cap:8,cx:65,cy:185},{id:4,name:'Mesa 5',cap:8,cx:195,cy:225},{id:5,name:'Mesa 6',cap:8,cx:335,cy:225},{id:6,name:'Mesa 7',cap:8,cx:475,cy:225},{id:7,name:'Mesa 8',cap:4,cx:520,cy:125,small:true}];
+var NS='http://www.w3.org/2000/svg';var group=document.getElementById('mesasGroup');
+mDef.forEach(function(m){var r=m.small?22:30;var g=document.createElementNS(NS,'g');g.id='mg'+m.id;for(var s=0;s<m.cap;s++){var a=(s/m.cap)*2*Math.PI-Math.PI/2;var sr=r+11;var cx2=m.cx+Math.cos(a)*sr;var cy2=m.cy+Math.sin(a)*sr;var c=document.createElementNS(NS,'circle');c.setAttribute('cx',cx2);c.setAttribute('cy',cy2);c.setAttribute('r','7');c.setAttribute('fill','#fff');c.setAttribute('stroke','#ccc');c.setAttribute('stroke-width','1.2');c.id='sc'+m.id+'_'+s;var t=document.createElementNS(NS,'text');t.setAttribute('x',cx2);t.setAttribute('y',cy2+2.5);t.setAttribute('text-anchor','middle');t.setAttribute('font-size','5.5');t.setAttribute('font-weight','700');t.setAttribute('fill','#bbb');t.setAttribute('font-family','Montserrat,sans-serif');t.textContent=s+1;t.id='st'+m.id+'_'+s;g.appendChild(c);g.appendChild(t);}var circle=document.createElementNS(NS,'circle');circle.setAttribute('cx',m.cx);circle.setAttribute('cy',m.cy);circle.setAttribute('r',r);circle.setAttribute('fill','#fff');circle.setAttribute('stroke','#ddd');circle.setAttribute('stroke-width','1.5');circle.id='mc'+m.id;g.appendChild(circle);var nt=document.createElementNS(NS,'text');nt.setAttribute('x',m.cx);nt.setAttribute('y',m.cy);nt.setAttribute('text-anchor','middle');nt.setAttribute('dominant-baseline','middle');nt.setAttribute('font-size','8');nt.setAttribute('font-weight','800');nt.setAttribute('fill','#333');nt.setAttribute('font-family','Montserrat,sans-serif');nt.textContent=m.name;g.appendChild(nt);var ct=document.createElementNS(NS,'text');ct.setAttribute('x',m.cx);ct.setAttribute('y',m.cy+10);ct.setAttribute('text-anchor','middle');ct.setAttribute('font-size','6.5');ct.setAttribute('font-weight','600');ct.setAttribute('fill','#aaa');ct.setAttribute('font-family','Montserrat,sans-serif');ct.id='cap'+m.id;ct.textContent='0/'+m.cap;g.appendChild(ct);var aG=document.createElementNS(NS,'g');aG.id='av'+m.id;aG.setAttribute('opacity','0');aG.style.transition='opacity 0.5s';var aBg=document.createElementNS(NS,'circle');aBg.setAttribute('cx',m.cx);aBg.setAttribute('cy',m.cy-r-9);aBg.setAttribute('r','9');aBg.setAttribute('fill','#E8173A');aBg.setAttribute('stroke','#fff');aBg.setAttribute('stroke-width','1.5');aBg.id='avc'+m.id;var aIcon=document.createElementNS(NS,'text');aIcon.setAttribute('x',m.cx);aIcon.setAttribute('y',m.cy-r-6.5);aIcon.setAttribute('text-anchor','middle');aIcon.setAttribute('font-size','10');aIcon.textContent='👤';var aLblBg=document.createElementNS(NS,'rect');aLblBg.setAttribute('x',m.cx-18);aLblBg.setAttribute('y',m.cy-r-26);aLblBg.setAttribute('width','36');aLblBg.setAttribute('height','10');aLblBg.setAttribute('rx','3');aLblBg.setAttribute('fill','#fff');var aLbl=document.createElementNS(NS,'text');aLbl.setAttribute('x',m.cx);aLbl.setAttribute('y',m.cy-r-21);aLbl.setAttribute('text-anchor','middle');aLbl.setAttribute('font-size','6.5');aLbl.setAttribute('font-weight','700');aLbl.setAttribute('fill','#333');aLbl.setAttribute('font-family','Montserrat,sans-serif');aLbl.id='avl'+m.id;aLbl.textContent='';aG.appendChild(aBg);aG.appendChild(aIcon);aG.appendChild(aLblBg);aG.appendChild(aLbl);g.appendChild(aG);group.appendChild(g);});
+var gl=document.getElementById('glist');guests.forEach(function(g,i){var d=document.createElement('div');d.className='sg';d.id='gi'+i;d.innerHTML='<div class="sg-av" style="background:'+g.color+'"><svg viewBox="0 0 24 24" fill="white"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg></div><span class="sg-nm">'+g.name+'</span><span class="sg-ms" id="gm'+i+'">—</span>';gl.appendChild(d);});
+var occ=mDef.map(function(){return 0;});var seated=0,gi=0,mi=0;
+function seatOne(){if(seated>=guests.length){setTimeout(resetAll,2200);return;}var g=guests[gi%guests.length];var m=mDef[mi%mDef.length];mDef.forEach(function(x){var c=document.getElementById('mc'+x.id);if(c){c.setAttribute('stroke','#ddd');c.setAttribute('stroke-width','1.5');}});var mc=document.getElementById('mc'+m.id);if(mc){mc.setAttribute('stroke','#7FC5BA');mc.setAttribute('stroke-width','2');mc.setAttribute('filter','drop-shadow(0 0 6px rgba(127,197,186,0.5))');}var si=occ[m.id];if(si<m.cap){var sc=document.getElementById('sc'+m.id+'_'+si);var st=document.getElementById('st'+m.id+'_'+si);if(sc){sc.setAttribute('fill',g.color);sc.setAttribute('stroke',g.color);}if(st){st.setAttribute('fill','#fff');}occ[m.id]++;var cap=document.getElementById('cap'+m.id);if(cap)cap.textContent=occ[m.id]+'/'+m.cap;}var avc=document.getElementById('avc'+m.id);var avl=document.getElementById('avl'+m.id);var av=document.getElementById('av'+m.id);if(avc)avc.setAttribute('fill',g.color);if(avl)avl.textContent=g.name.split(' ')[0];if(av)av.setAttribute('opacity','1');var gItem=document.getElementById('gi'+gi);var gMs=document.getElementById('gm'+gi);if(gItem)gItem.classList.add('seated');if(gMs)gMs.textContent=m.name;seated++;document.getElementById('scnt').textContent=seated;gi++;mi++;setTimeout(seatOne,1100);}
+function resetAll(){occ=mDef.map(function(){return 0;});seated=0;gi=0;mi=0;mDef.forEach(function(m){var mc=document.getElementById('mc'+m.id);if(mc){mc.setAttribute('stroke','#ddd');mc.setAttribute('stroke-width','1.5');mc.removeAttribute('filter');}var av=document.getElementById('av'+m.id);if(av)av.setAttribute('opacity','0');var cap=document.getElementById('cap'+m.id);if(cap)cap.textContent='0/'+m.cap;for(var s=0;s<m.cap;s++){var sc=document.getElementById('sc'+m.id+'_'+s);var st=document.getElementById('st'+m.id+'_'+s);if(sc){sc.setAttribute('fill','#fff');sc.setAttribute('stroke','#ccc');}if(st)st.setAttribute('fill','#bbb');}});document.querySelectorAll('.sg').forEach(function(x){x.classList.remove('seated');});document.querySelectorAll('.sg-ms').forEach(function(x){x.textContent='—';});document.getElementById('scnt').textContent='0';setTimeout(seatOne,800);}
+setTimeout(seatOne,700);
+var vb={x:0,y:0,w:580,h:310};var svg=document.getElementById('svgCanvas');function setVB(){svg.setAttribute('viewBox',vb.x+' '+vb.y+' '+vb.w+' '+vb.h);}
+document.getElementById('zm').addEventListener('click',function(){var f=1.15;var nw=Math.min(vb.w*f,580);var nh=Math.min(vb.h*f,310);vb.x=Math.max(0,(580-nw)/2);vb.y=Math.max(0,(310-nh)/2);vb.w=nw;vb.h=nh;document.getElementById('zpct').textContent=Math.round((580/nw)*100)+'%';setVB();});
+document.getElementById('zp').addEventListener('click',function(){var f=0.85;var nw=Math.max(vb.w*f,230);var nh=Math.max(vb.h*f,140);vb.x=Math.max(0,(580-nw)/2);vb.y=Math.max(0,(310-nh)/2);vb.w=nw;vb.h=nh;document.getElementById('zpct').textContent=Math.round((580/nw)*100)+'%';setVB();});
+</script>
+</body>
+</html>

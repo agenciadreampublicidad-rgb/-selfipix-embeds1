@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cómo Funciona Selfipix: Invitación + Álbum QR + Organizador | México</title>
+<meta name="description" content="Sistema completo para bodas, XV años y eventos: crea tu invitación digital, comparte con QR, y tus invitados suben fotos en tiempo real. Todo guardado en álbum digital permanente.">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Montserrat',sans-serif;background:#212121;color:#fff;}
+.split-section{display:block;position:relative;}
+.left-cell{background:#212121;padding:24px 36px;display:flex;flex-direction:column;justify-content:center;align-items:center;position:relative;overflow:hidden;}
+.left-cell::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 30% 40%,rgba(127,197,186,0.1) 0%,transparent 60%);pointer-events:none;}
+.content-wrapper{position:relative;z-index:1;max-width:600px;width:100%;}
+.section-tag{display:inline-block;font-size:9px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#7FC5BA;background:rgba(127,197,186,0.12);border:1px solid rgba(127,197,186,0.3);border-radius:16px;padding:4px 11px;margin-bottom:10px;animation:fadeIn 0.6s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-8px);}to{opacity:1;transform:translateY(0);}}
+.left-cell h1{font-size:clamp(20px,3.5vw,26px);font-weight:800;line-height:1.2;margin-bottom:12px;color:#fff;letter-spacing:-0.02em;animation:fadeIn 0.8s ease 0.2s backwards;}
+.left-cell h1 span{background:linear-gradient(135deg,#7FC5BA,#FFB81C);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.event-types{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px;animation:fadeIn 1s ease 0.4s backwards;}
+.event-chip{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:20px;font-size:11px;font-weight:600;color:#e0e0e0;transition:all 0.3s ease;cursor:pointer;text-decoration:none;}
+.event-chip:hover{background:rgba(127,197,186,0.15);border-color:rgba(127,197,186,0.4);color:#7FC5BA;transform:translateY(-2px);}
+.event-chip .icon{font-size:13px;}
+.how-section{margin-top:16px;animation:fadeIn 1.2s ease 0.6s backwards;}
+.how-section h2{font-size:clamp(16px,2.5vw,19px);font-weight:700;margin-bottom:10px;color:#fff;letter-spacing:-0.01em;}
+.steps-container{display:flex;flex-direction:column;gap:6px;}
+.step-card{display:flex;align-items:center;gap:12px;padding:10px 14px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:10px;transition:all 0.4s cubic-bezier(0.4,0,0.2,1);cursor:pointer;position:relative;overflow:hidden;}
+.step-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,#7FC5BA,#5DAAA0);transform:scaleY(0);transition:transform 0.4s ease;}
+.step-card:hover::before,.step-card.active::before{transform:scaleY(1);}
+.step-card:hover{background:rgba(255,255,255,0.08);border-color:rgba(127,197,186,0.3);transform:translateX(6px);}
+.step-card.active{background:rgba(127,197,186,0.15);border-color:rgba(127,197,186,0.5);box-shadow:0 6px 18px rgba(127,197,186,0.2);}
+.step-badge{flex-shrink:0;width:30px;height:30px;background:linear-gradient(135deg,#7FC5BA,#5DAAA0);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:white;box-shadow:0 3px 10px rgba(127,197,186,0.4);transition:all 0.3s ease;}
+.step-card:hover .step-badge,.step-card.active .step-badge{transform:rotate(10deg) scale(1.1);}
+.step-text{flex:1;font-size:12px;font-weight:600;color:#d0d0d0;line-height:1.4;}
+.step-card.active .step-text{color:#fff;}
+@media(max-width:768px){.left-cell{padding:20px 24px;}.left-cell h1{font-size:22px;}.step-card{padding:8px 12px;gap:10px;}.step-text{font-size:11px;}.step-badge{width:28px;height:28px;font-size:12px;}}
+@media(max-width:480px){.left-cell{padding:18px 16px;}.left-cell h1{font-size:19px;}.event-chip{font-size:10px;padding:6px 10px;}.event-chip .icon{font-size:11px;}.step-text{font-size:11px;}.steps-container{gap:5px;}}
+</style>
+</head>
+<body>
+<div class="split-section">
+  <div class="left-cell">
+    <div class="content-wrapper">
+      <span class="section-tag">Selfipix funciona para:</span>
+      <h1>Tu evento completo en <span>una sola plataforma</span></h1>
+      <div class="event-types">
+        <a href="https://www.selfipix.com/bodas" target="_top" class="event-chip"><span class="icon">💍</span><span>Bodas</span></a>
+        <a href="https://www.selfipix.com/quince-a%C3%B1os" target="_top" class="event-chip"><span class="icon">👑</span><span>XV años</span></a>
+        <a href="https://www.selfipix.com/bautizos" target="_top" class="event-chip"><span class="icon">🕊️</span><span>Bautizos</span></a>
+        <a href="https://www.selfipix.com/eventos-empresariales" target="_top" class="event-chip"><span class="icon">🏢</span><span>Eventos corporativos</span></a>
+        <a href="https://www.selfipix.com/cumplea%C3%B1os" target="_top" class="event-chip"><span class="icon">🎂</span><span>Cumpleaños</span></a>
+      </div>
+      <div class="how-section">
+        <h2>Cómo funciona:</h2>
+        <div class="steps-container">
+          <div class="step-card" onclick="activateStep(this, 0)"><div class="step-badge">1️⃣</div><div class="step-text">Creas tu invitación</div></div>
+          <div class="step-card" onclick="activateStep(this, 1)"><div class="step-badge">2️⃣</div><div class="step-text">Compartes el enlace con tus invitados</div></div>
+          <div class="step-card" onclick="activateStep(this, 2)"><div class="step-badge">3️⃣</div><div class="step-text">Colocas el QR en tu evento</div></div>
+          <div class="step-card" onclick="activateStep(this, 3)"><div class="step-badge">4️⃣</div><div class="step-text">Los invitados comparten fotos y mensajes</div></div>
+          <div class="step-card" onclick="activateStep(this, 4)"><div class="step-badge">5️⃣</div><div class="step-text">Todo se guarda en tu álbum digital</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+let currentActiveStep=-1;
+function activateStep(element,index){document.querySelectorAll('.step-card').forEach(card=>card.classList.remove('active'));element.classList.add('active');currentActiveStep=index;}
+let autoStepIndex=0;const stepCards=document.querySelectorAll('.step-card');
+function autoActivateSteps(){activateStep(stepCards[autoStepIndex],autoStepIndex);autoStepIndex=(autoStepIndex+1)%stepCards.length;}
+setInterval(autoActivateSteps,3000);
+function reportHeight(){var h=document.documentElement.scrollHeight;window.parent.postMessage({type:'iwResizeHeight',value:h},'*');}
+window.addEventListener('load',reportHeight);window.addEventListener('resize',reportHeight);setTimeout(reportHeight,300);setTimeout(reportHeight,800);
+</script>
+</body>
+</html>

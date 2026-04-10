@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Filtro de Seguridad en Tiempo Real para Eventos | Selfipix</title>
+<meta name="description" content="Selfipix filtra en tiempo real cada foto y mensaje enviado a la pantalla de tu boda o evento, garantizando una experiencia segura y sin interrupciones para todos tus invitados.">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{background:transparent;font-family:'Montserrat',sans-serif;color:#1a1a1a;width:100%;}
+.wrap{width:100%;padding:14px 16px 12px;text-align:center;}
+.badge-tag{display:inline-flex;align-items:center;gap:5px;font-size:9px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#7FC5BA;background:rgba(127,197,186,0.12);border:1px solid rgba(127,197,186,0.3);border-radius:16px;padding:4px 10px;margin-bottom:8px;}
+.main-title{font-size:clamp(17px,3.2vw,24px);font-weight:800;letter-spacing:-0.03em;line-height:1.2;color:#1a1a1a;margin-bottom:5px;}
+.main-title .gold{background:linear-gradient(135deg,#FFB81C,#E8960A);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.title-bar{width:36px;height:3px;background:linear-gradient(90deg,#7FC5BA,#FFB81C);border-radius:2px;margin:0 auto 8px;}
+.desc{font-size:clamp(10px,1.8vw,12px);font-weight:500;line-height:1.6;color:#444;max-width:440px;margin:0 auto 12px;}
+.media-row{display:flex;flex-direction:row;align-items:flex-end;justify-content:center;gap:8px;width:100%;}
+.person-wrap{position:relative;flex:1 1 42%;max-width:190px;}
+.person-wrap img{width:100%;height:auto;display:block;}
+.shield-badge{position:absolute;top:8px;right:8px;width:34px;height:34px;background:linear-gradient(135deg,#7FC5BA,#5DAAA0);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(127,197,186,0.5);border:2px solid white;animation:floatBadge 3s ease-in-out infinite;z-index:10;}
+@keyframes floatBadge{0%,100%{transform:translateY(0);}50%{transform:translateY(-5px);}}
+.shield-pulse{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:100%;height:100%;background:rgba(127,197,186,0.35);border-radius:50%;animation:pulse 2.5s ease-in-out infinite;z-index:-1;}
+@keyframes pulse{0%,100%{transform:translate(-50%,-50%) scale(1);opacity:0.5;}50%{transform:translate(-50%,-50%) scale(1.6);opacity:0;}}
+.shield-badge svg{width:17px;height:17px;}
+.shield-badge svg path,.shield-badge svg circle{stroke:white;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+.video-wrap{flex:1 1 50%;max-width:200px;position:relative;border-radius:12px;overflow:hidden;border:2px solid rgba(127,197,186,0.4);box-shadow:0 8px 24px rgba(0,0,0,0.1);}
+.video-wrap video{width:100%;height:auto;display:block;}
+@media(max-width:480px){.wrap{padding:12px 12px 10px;}.media-row{gap:6px;}.person-wrap{max-width:140px;}.video-wrap{max-width:160px;border-radius:10px;}.shield-badge{width:28px;height:28px;top:6px;right:6px;}.shield-badge svg{width:14px;height:14px;}}
+@media(min-width:481px) and (max-width:768px){.person-wrap{max-width:170px;}.video-wrap{max-width:185px;}}
+@media(min-width:769px){.wrap{padding:16px 20px 14px;}.person-wrap{max-width:200px;}.video-wrap{max-width:220px;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge-tag"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L4 6v6c0 5.55 3.84 10.74 8 12 4.16-1.26 8-6.45 8-12V6l-8-4z"/></svg>Seguridad activa</span>
+  <h2 class="main-title">Seguridad garantizada con filtro<br>en <span class="gold">tiempo real</span></h2>
+  <div class="title-bar"></div>
+  <p class="desc">Cada foto o mensaje enviado a la pantalla pasa por un filtro de seguridad instantáneo, garantizando una experiencia confiable y sin interrupciones.</p>
+  <div class="media-row">
+    <div class="person-wrap">
+      <img src="https://static.wixstatic.com/media/1357bb_1ddf805ddbd34e01b282e6bcc2ffc190~mv2.jpg" alt="Sistema de filtro y moderación de fotos en tiempo real para bodas y eventos con Selfipix" loading="lazy">
+      <div class="shield-badge"><div class="shield-pulse"></div><svg viewBox="0 0 24 24"><path d="M12 2L4 6v6c0 5.55 3.84 10.74 8 12 4.16-1.26 8-6.45 8-12V6l-8-4z"/><circle cx="12" cy="12" r="3"/></svg></div>
+    </div>
+    <div class="video-wrap">
+      <video autoplay loop muted playsinline><source src="https://video.wixstatic.com/video/1357bb_a759f48fd1db45beb8416fc15a6de4ef/720p/mp4/file.mp4" type="video/mp4"></video>
+    </div>
+  </div>
+</div>
+<script>
+function reportHeight(){var h=document.documentElement.scrollHeight;window.parent.postMessage({type:'iwResizeHeight',value:h},'*');}
+window.addEventListener('load',reportHeight);window.addEventListener('resize',reportHeight);setTimeout(reportHeight,300);setTimeout(reportHeight,800);
+</script>
+</body>
+</html>

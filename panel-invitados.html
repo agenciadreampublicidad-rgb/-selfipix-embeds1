@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Montserrat',sans-serif;background:#ffffff;overflow-x:hidden;}
+.wrap{padding:10px 12px;}
+.layout{display:grid;grid-template-columns:1fr 180px;gap:16px;max-width:880px;margin:0 auto;align-items:start;}
+.panel-scaler{width:100%;overflow:hidden;border-radius:10px;border:1px solid #ddd;box-shadow:0 2px 12px rgba(0,0,0,0.06);position:relative;}
+.panel-scaler-inner{transform:scale(0.52);transform-origin:top left;width:192.3%;background:#fff;}
+.panel{background:#fff;}
+.panel-shell{display:flex;}
+.sb{width:180px;flex-shrink:0;background:#111;display:flex;flex-direction:column;}
+.sb-logo{padding:18px 16px 14px;}
+.sb-logo-text{font-size:16px;font-weight:800;letter-spacing:-0.5px;line-height:1;}
+.sb-logo-text .w{color:#fff;}
+.sb-logo-text .d{color:#7FC5BA;}
+.sb-logo-text .dot{color:#E8B61C;}
+.sb-nav{padding:6px 0;flex:1;display:flex;flex-direction:column;gap:1px;}
+.sb-item{display:flex;align-items:center;gap:10px;padding:10px 16px;font-size:11px;font-weight:600;color:rgba(255,255,255,0.45);cursor:pointer;transition:all .2s;}
+.sb-item svg{width:14px;height:14px;flex-shrink:0;}
+.sb-item.active{color:#fff;background:rgba(255,255,255,0.06);}
+.sb-item:hover:not(.active){color:rgba(255,255,255,0.75);}
+.sb-sep{height:1px;background:rgba(255,255,255,0.07);margin:6px 16px;}
+.sb-bottom{margin-top:auto;border-top:1px solid rgba(255,255,255,0.07);}
+.main{flex:1;min-width:0;padding:10px 12px;background:#f8f8f6;}
+.back{display:inline-flex;align-items:center;gap:5px;font-size:9px;font-weight:600;color:#555;background:#fff;border:1px solid #e0e0e0;border-radius:7px;padding:3px 10px;cursor:pointer;margin-bottom:8px;transition:border-color .2s;}
+.back:hover{border-color:#7FC5BA;color:#7FC5BA;}
+.back svg{width:9px;height:9px;}
+.stats-row{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:8px;}
+.stat-card{background:#fff;border:1px solid #e8e8e8;border-radius:7px;padding:6px 8px;display:flex;align-items:center;justify-content:space-between;gap:3px;}
+.stat-label-top{font-size:7px;font-weight:600;color:#aaa;line-height:1.3;margin-bottom:2px;}
+.stat-val{font-size:12px;font-weight:800;color:#111;line-height:1;}
+.stat-val.teal{color:#7FC5BA;}
+.stat-val.red{color:#e05555;}
+.stat-val.gold{color:#E8B61C;}
+.stat-val.blue{color:#4B7BE5;}
+.toolbar{display:flex;align-items:center;gap:6px;margin-bottom:10px;}
+.tab-btn{font-size:9px;font-weight:700;padding:5px 12px;border-radius:7px;cursor:pointer;border:1.5px solid #e0e0e0;background:#fff;color:#777;transition:all .2s;}
+.tab-btn.active{background:#7FC5BA;color:#fff;border-color:#7FC5BA;}
+.tab-btn.outline{background:transparent;border-color:#7FC5BA;color:#7FC5BA;}
+.org-btn{margin-left:auto;font-size:9px;font-weight:700;padding:5px 12px;border-radius:7px;cursor:pointer;border:1px solid #ddd;background:#fff;color:#555;transition:all .2s;}
+.org-btn:hover{border-color:#7FC5BA;color:#3d9990;}
+.tbl-wrap{background:#fff;border-radius:8px;border:1px solid #e8e8e8;overflow:hidden;margin-bottom:8px;}
+.group-header{padding:7px 12px;font-size:10px;font-weight:800;color:#111;background:#fff;border-bottom:1px solid #f0f0f0;display:flex;align-items:center;gap:5px;}
+.group-count{background:#e8e8e8;color:#888;font-size:8px;font-weight:700;padding:1px 5px;border-radius:10px;}
+.tbl-header{display:grid;grid-template-columns:30px 1fr 100px 110px 70px 90px 20px;gap:0;padding:4px 12px;background:#fafafa;border-bottom:1px solid #f0f0f0;}
+.tbl-header span{font-size:7px;font-weight:700;color:#bbb;text-transform:uppercase;letter-spacing:0.5px;}
+.tbl-row{display:grid;grid-template-columns:30px 1fr 100px 110px 70px 90px 20px;gap:0;padding:5px 12px;border-bottom:1px solid #f8f8f8;align-items:center;transition:background .15s;}
+.tbl-row:last-child{border-bottom:none;}
+.tbl-row:hover{background:#fafffe;}
+.av{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.av svg{width:13px;height:13px;}
+.name{font-size:10px;font-weight:600;color:#111;}
+.dd{display:inline-flex;align-items:center;gap:3px;background:#f5f5f5;border:1px solid #e8e8e8;border-radius:5px;padding:2px 6px;font-size:8px;font-weight:600;color:#555;cursor:pointer;white-space:nowrap;}
+.dd svg{width:8px;height:8px;color:#aaa;flex-shrink:0;}
+.share-wrap{display:flex;align-items:center;gap:3px;}
+.si-dd{display:inline-flex;align-items:center;gap:2px;background:#f5f5f5;border:1px solid #e8e8e8;border-radius:5px;padding:2px 5px;font-size:8px;font-weight:600;color:#555;cursor:pointer;}
+.share-btn{font-size:7px;font-weight:700;padding:2px 8px;border-radius:10px;border:1px solid #ddd;background:#fff;color:#777;cursor:pointer;white-space:nowrap;}
+.dots{color:#ccc;font-size:14px;font-weight:700;cursor:pointer;text-align:center;line-height:1;}
+.right-panel{display:flex;flex-direction:column;gap:14px;}
+.menu-card{background:#fff;border:1px solid #e0e0e0;border-radius:10px;padding:12px;}
+.menu-card-title{font-size:10px;font-weight:800;color:#111;margin-bottom:8px;}
+.mt-row{display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:1px solid #f5f5f5;}
+.mt-row:last-child{border-bottom:none;}
+.mt-name{font-size:9px;font-weight:500;color:#555;}
+.mt-count{font-size:10px;font-weight:800;color:#7FC5BA;}
+@media(max-width:900px){.layout{grid-template-columns:1fr;}.stats-row{grid-template-columns:repeat(3,1fr);}.sb{width:140px;}}
+@media(max-width:600px){.wrap{padding:8px;}.stats-row{grid-template-columns:repeat(2,1fr);}.sb{display:none;}.tbl-header,.tbl-row{grid-template-columns:26px 1fr 80px 80px 50px 70px 18px;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="layout">
+  <div class="panel-scaler">
+  <div class="panel-scaler-inner">
+  <div class="panel">
+    <div class="panel-shell">
+      <div class="sb">
+        <div class="sb-logo"><div class="sb-logo-text"><span class="w">invite</span><span class="d">d</span><span class="w">ate</span><span class="dot">.</span></div></div>
+        <div class="sb-nav">
+          <div class="sb-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Inicio</div>
+          <div class="sb-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Mis Invitaciones</div>
+          <div class="sb-sep"></div>
+          <div class="sb-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>Facturación</div>
+          <div class="sb-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Tutoriales</div>
+          <div class="sb-bottom"><div class="sb-sep" style="margin-bottom:0;"></div><div class="sb-item" style="margin-top:4px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Cerrar Sesión</div></div>
+        </div>
+      </div>
+      <div class="main">
+        <div class="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>Volver atrás</div>
+        <div class="stats-row">
+          <div class="stat-card"><div><div class="stat-label-top">Invitados<br>confirmados</div><div class="stat-val teal"><span id="s1">0</span> de 156</div></div><svg width="32" height="32" viewBox="0 0 36 36"><circle cx="18" cy="18" r="14" fill="none" stroke="#f0f0f0" stroke-width="3"/><circle cx="18" cy="18" r="14" fill="none" stroke="#E8173A" stroke-width="3" stroke-dasharray="76 100" stroke-dashoffset="25" stroke-linecap="round" transform="rotate(-90 18 18)"/></svg></div>
+          <div class="stat-card"><div><div class="stat-label-top">Invitaciones<br>enviadas</div><div class="stat-val"><span id="s2">0</span> de 156</div></div><svg width="32" height="32" viewBox="0 0 36 36"><circle cx="18" cy="18" r="14" fill="none" stroke="#f0f0f0" stroke-width="3"/><circle cx="18" cy="18" r="14" fill="none" stroke="#7FC5BA" stroke-width="3" stroke-dasharray="88 100" stroke-dashoffset="25" stroke-linecap="round" transform="rotate(-90 18 18)"/></svg></div>
+          <div class="stat-card"><div><div class="stat-label-top">Confirmaron<br>que no asisten</div><div class="stat-val red"><span id="s3">0</span></div></div></div>
+          <div class="stat-card"><div><div class="stat-label-top">Pendientes<br>de confirmar</div><div class="stat-val gold"><span id="s4">0</span></div></div></div>
+          <div class="stat-card"><div><div class="stat-label-top">Invitados<br>sentados</div><div class="stat-val blue"><span id="s5">0</span></div></div></div>
+        </div>
+        <div class="toolbar"><div class="tab-btn active">Invitado individual</div><div class="tab-btn outline">Invitar a grupo</div><div class="org-btn">Organizar Mesas</div></div>
+        <div class="tbl-wrap">
+          <div class="group-header">Familia Gamboa <span class="group-count">4</span></div>
+          <div class="tbl-header"><span></span><span></span><span>Asistencia</span><span>Menú</span><span>Mesas</span><span>Enviada</span><span></span></div>
+          <div class="tbl-row"><div><div class="av" style="background:#4B7BE5;"><svg viewBox="0 0 24 24" fill="white"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg></div></div><div class="name">Emanuel Gamboa</div><div><span class="dd">No asiste <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span></div><div><span class="dd">Sin restricciones <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span></div><div style="font-size:10px;color:#bbb;">—</div><div></div><div class="dots">⋮</div></div>
+          <div class="tbl-row"><div><div class="av" style="background:#9B59B6;"><svg viewBox="0 0 24 24" fill="white"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg></div></div><div class="name">Tomas Gamboa</div><div><span class="dd">No asiste <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span></div><div><span class="dd">Celíaco <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span></div><div style="font-size:10px;color:#bbb;">—</div><div class="share-wrap"><span class="si-dd">Si <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="7" height="7"><polyline points="6 9 12 15 18 9"/></svg></span><span class="share-btn">Compartir</span></div><div class="dots">⋮</div></div>
+          <div class="tbl-row"><div><div class="av" style="background:#E67E22;"><svg viewBox="0 0 24 24" fill="white"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg></div></div><div class="name">Ricardo Gamboa</div><div><span class="dd">Pendiente <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span></div><div><span class="dd">Sin restricciones <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span></div><div style="font-size:10px;color:#bbb;">—</div><div></div><div class="dots">⋮</div></div>
+          <div class="tbl-row"><div><div class="av" style="background:#27AE60;"><svg viewBox="0 0 24 24" fill="white"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg></div></div><div class="name">Zulma Fornos</div><div><span class="dd">Asiste <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span></div><div><span class="dd">Sin restricciones <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span></div><div style="font-size:10px;color:#bbb;">—</div><div></div><div class="dots">⋮</div></div>
+        </div>
+        <div class="tbl-wrap">
+          <div class="group-header">Invitados individuales</div>
+          <div class="tbl-header"><span></span><span></span><span>Asistencia</span><span>Menú</span><span>Mesas</span><span>Enviada</span><span></span></div>
+          <div class="tbl-row"><div><div class="av" style="background:#E8173A;"><svg viewBox="0 0 24 24" fill="white"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg></div></div><div class="name">Yasmin Gomez</div><div><span class="dd">Asiste <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span></div><div><span class="dd">Sin restricciones <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span></div><div style="font-size:10px;color:#bbb;">—</div><div class="share-wrap"><span class="si-dd">Si <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="7" height="7"><polyline points="6 9 12 15 18 9"/></svg></span><span class="share-btn">Compartir</span></div><div class="dots">⋮</div></div>
+          <div class="tbl-row"><div><div class="av" style="background:#7FC5BA;"><svg viewBox="0 0 24 24" fill="white"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg></div></div><div class="name">Marcos Arguello</div><div><span class="dd">Asiste <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span></div><div><span class="dd">Vegano <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span></div><div style="font-size:10px;color:#bbb;">—</div><div class="share-wrap"><span class="si-dd">Si <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="7" height="7"><polyline points="6 9 12 15 18 9"/></svg></span><span class="share-btn">Compartir</span></div><div class="dots">⋮</div></div>
+          <div class="tbl-row"><div><div class="av" style="background:#F39C12;"><svg viewBox="0 0 24 24" fill="white"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg></div></div><div class="name">Leonardo Sanchez</div><div><span class="dd">Asiste <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span></div><div><span class="dd">Sin restricciones <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span></div><div style="font-size:10px;color:#bbb;">—</div><div class="share-wrap"><span class="si-dd">Si <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="7" height="7"><polyline points="6 9 12 15 18 9"/></svg></span><span class="share-btn">Compartir</span></div><div class="dots">⋮</div></div>
+          <div class="tbl-row"><div><div class="av" style="background:#16A085;"><svg viewBox="0 0 24 24" fill="white"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg></div></div><div class="name">Karen Gamboa</div><div><span class="dd">Asiste <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span></div><div><span class="dd">Celíaco <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span></div><div style="font-size:10px;color:#bbb;">—</div><div class="share-wrap"><span class="si-dd">Si <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="7" height="7"><polyline points="6 9 12 15 18 9"/></svg></span><span class="share-btn">Compartir</span></div><div class="dots">⋮</div></div>
+          <div class="tbl-row"><div><div class="av" style="background:#8E44AD;"><svg viewBox="0 0 24 24" fill="white"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg></div></div><div class="name">Carla</div><div><span class="dd">Asiste <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span></div><div><span class="dd">Vegetariano <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span></div><div style="font-size:10px;color:#7FC5BA;font-weight:700;">Mesa 1</div><div class="share-wrap"><span class="si-dd">No <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="7" height="7"><polyline points="6 9 12 15 18 9"/></svg></span><span class="share-btn">Compartir</span></div><div class="dots">⋮</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+  </div>
+  <div class="right-panel">
+    <div class="menu-card">
+      <div class="menu-card-title">Tipos de menú</div>
+      <div class="mt-row"><span class="mt-name">Sin selección</span><span class="mt-count" style="color:#aaa;">7</span></div>
+      <div class="mt-row"><span class="mt-name">Sin restricciones</span><span class="mt-count">127</span></div>
+      <div class="mt-row"><span class="mt-name">Celíaco</span><span class="mt-count">2</span></div>
+      <div class="mt-row"><span class="mt-name">Vegano</span><span class="mt-count">1</span></div>
+      <div class="mt-row"><span class="mt-name">Vegetariano</span><span class="mt-count">1</span></div>
+    </div>
+  </div>
+</div>
+</div>
+<script>
+var SCALE=0.52;
+function fixScalerHeight(){var inner=document.querySelector('.panel-scaler-inner');var outer=document.querySelector('.panel-scaler');if(!inner||!outer)return;var realH=inner.scrollHeight*SCALE;outer.style.height=realH+'px';}
+window.addEventListener('load',function(){fixScalerHeight();setTimeout(fixScalerHeight,300);});
+window.addEventListener('resize',fixScalerHeight);
+var stats=[{id:'s1',target:134,duration:1200},{id:'s2',target:156,duration:1000},{id:'s3',target:10,duration:800},{id:'s4',target:12,duration:900},{id:'s5',target:112,duration:1100}];
+function animateCount(el,target,duration){el.textContent='0';var step=target/(duration/16),current=0;var timer=setInterval(function(){current=Math.min(current+step,target);el.textContent=Math.round(current);if(current>=target)clearInterval(timer);},16);}
+function runAllCounters(){stats.forEach(function(s){var el=document.getElementById(s.id);if(el)animateCount(el,s.target,s.duration);});}
+runAllCounters();setInterval(runAllCounters,4000);
+document.querySelectorAll('.tab-btn').forEach(function(t){t.addEventListener('click',function(){document.querySelectorAll('.tab-btn').forEach(function(x){x.classList.remove('active');});t.classList.add('active');});});
+document.querySelectorAll('.sb-item').forEach(function(n){n.addEventListener('click',function(){document.querySelectorAll('.sb-item').forEach(function(x){x.classList.remove('active');});n.classList.add('active');});});
+</script>
+</body>
+</html>
